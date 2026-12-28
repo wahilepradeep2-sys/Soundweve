@@ -2,53 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sakura Cyber - iOS Player</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sakura Cyber - iOS Music Player</title>
   <style>
     :root {
-      --bg-primary: #0b0c10;
-      --bg-surface: rgba(255, 255, 255, 0.08);
+      --bg-primary: #0b0a10;
+      --bg-surface: rgba(28, 18, 28, 0.52);
+      --bg-card-inner: rgba(255, 255, 255, 0.06);
       --text-primary: #ffffff;
-      --text-secondary: #b4b4c4;
-      --accent-primary: #ff758c;
-      --accent-secondary: #ff9a9e;
-      --glow-1: rgba(255, 117, 140, 0.45);
-      --glow-2: rgba(255, 183, 197, 0.3);
-      --border-glass: rgba(255, 255, 255, 0.18);
+      --text-secondary: #cbb8c4;
+      --accent-primary: #ff7597;
+      --accent-secondary: #ffb7c5;
+      --glow-1: rgba(255, 117, 151, 0.42);
+      --glow-2: rgba(255, 183, 197, 0.25);
+      --border-glass: rgba(255, 192, 203, 0.24);
+      --btn-text: #12080d;
     }
 
     body.theme-cyberpunk {
       --bg-primary: #050510;
-      --bg-surface: rgba(15, 15, 35, 0.55);
+      --bg-surface: rgba(12, 14, 34, 0.62);
+      --bg-card-inner: rgba(0, 240, 255, 0.06);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
       --accent-primary: #00f0ff;
       --accent-secondary: #ff007f;
-      --glow-1: rgba(0, 240, 255, 0.4);
-      --glow-2: rgba(255, 0, 127, 0.4);
+      --glow-1: rgba(0, 240, 255, 0.38);
+      --glow-2: rgba(255, 0, 127, 0.36);
       --border-glass: rgba(0, 240, 255, 0.35);
+      --btn-text: #050510;
     }
 
     body.theme-liquid {
-      --bg-primary: #0f172a;
-      --bg-surface: rgba(255, 255, 255, 0.14);
+      --bg-primary: #0d1321;
+      --bg-surface: rgba(255, 255, 255, 0.13);
+      --bg-card-inner: rgba(255, 255, 255, 0.09);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
       --accent-primary: #a5f3fc;
       --accent-secondary: #c4b5fd;
-      --glow-1: rgba(165, 243, 252, 0.35);
-      --glow-2: rgba(196, 181, 253, 0.35);
-      --border-glass: rgba(255, 255, 255, 0.35);
+      --glow-1: rgba(165, 243, 252, 0.32);
+      --glow-2: rgba(196, 181, 253, 0.32);
+      --border-glass: rgba(255, 255, 255, 0.34);
+      --btn-text: #0f172a;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       background-color: var(--bg-primary);
       background-image:
-        radial-gradient(circle at top left, var(--glow-1), transparent 55%),
-        radial-gradient(circle at bottom right, var(--glow-2), transparent 55%);
+        radial-gradient(circle at 15% 15%, var(--glow-1), transparent 50%),
+        radial-gradient(circle at 85% 85%, var(--glow-2), transparent 50%);
       min-height: 100vh;
       color: var(--text-primary);
       display: flex;
@@ -71,46 +82,59 @@
     .petal {
       position: absolute;
       top: -10%;
-      width: 12px;
-      height: 16px;
-      background: linear-gradient(135deg, #ffd1dc, #ff758c);
+      width: 13px;
+      height: 17px;
+      background: linear-gradient(135deg, #ffe0e9, #ff7597);
       border-radius: 150% 0 150% 0;
-      opacity: 0.7;
+      opacity: 0.75;
+      filter: drop-shadow(0 0 6px rgba(255, 117, 151, 0.5));
       animation: fall linear infinite;
     }
 
     @keyframes fall {
       0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
-      15% { opacity: 0.8; }
-      100% { transform: translateY(115vh) rotate(360deg) translateX(60px); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(115vh) rotate(360deg) translateX(70px); opacity: 0; }
     }
 
-    /* iOS Liquid Glass Card */
+    /* Main iOS Liquid Glass Card */
     .player-container {
       width: 100%;
       max-width: 400px;
       background: var(--bg-surface);
-      backdrop-filter: blur(40px) saturate(180%);
-      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      backdrop-filter: blur(42px) saturate(190%);
+      -webkit-backdrop-filter: blur(42px) saturate(190%);
       border-radius: 38px;
       border: 1px solid var(--border-glass);
-      padding: 1.75rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px var(--glow-1);
+      padding: 1.5rem;
+      box-shadow:
+        0 28px 60px -12px rgba(0, 0, 0, 0.7),
+        0 0 40px var(--glow-1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
       position: relative;
-      overflow: hidden;
       z-index: 1;
       transition: all 0.4s ease;
+    }
+
+    /* iOS Top Grabber */
+    .ios-grabber {
+      width: 40px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      margin: 0 auto 1.1rem auto;
     }
 
     /* Theme Switcher Pills */
     .theme-tabs {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.35rem;
       background: rgba(0, 0, 0, 0.28);
       padding: 0.3rem;
       border-radius: 999px;
-      margin-bottom: 1.4rem;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .theme-tab {
@@ -118,9 +142,9 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.45rem 0.5rem;
+      padding: 0.48rem 0.5rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.3s ease;
@@ -129,7 +153,7 @@
     .theme-tab.active {
       background: rgba(255, 255, 255, 0.16);
       color: var(--text-primary);
-      box-shadow: 0 0 12px var(--glow-1);
+      box-shadow: 0 0 14px var(--glow-1);
     }
 
     /* Header */
@@ -137,38 +161,35 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .now-playing-tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.8px;
       color: var(--accent-primary);
-      background: rgba(255, 255, 255, 0.08);
-      padding: 0.35rem 0.8rem;
+      background: var(--bg-card-inner);
+      padding: 0.35rem 0.85rem;
       border-radius: 20px;
       border: 1px solid var(--border-glass);
     }
 
-    .options-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid transparent;
+    .upload-btn {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-glass);
       color: var(--text-primary);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.38rem 0.75rem;
+      border-radius: 20px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
-    .options-btn:hover {
+    .upload-btn:hover {
       background: rgba(255, 255, 255, 0.16);
-      border-color: var(--accent-primary);
     }
 
     /* iOS Album Art */
@@ -178,17 +199,462 @@
       aspect-ratio: 1 / 1;
       border-radius: 24px;
       overflow: hidden;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
+      margin-bottom: 1.4rem;
+      box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.7);
       background: rgba(255, 255, 255, 0.05);
+      transform: scale(0.95);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .album-art-wrapper.playing {
+      transform: scale(1);
+      box-shadow: 0 26px 50px -10px rgba(0, 0, 0, 0.75), 0 0 30px var(--glow-1);
     }
 
     .album-art {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      display: block;
     }
 
-    .album-art-wrapper.playing .album-art {
-      transform: scale(1.04);
+    /* Song Info */
+    .song-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .song-text {
+      overflow: hidden;
+      padding-right: 0.75rem;
+    }
+
+    .song-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-artist {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .like-btn {
+      background: var(--bg-card-inner);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .like-btn.liked {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 14px var(--glow-1);
+    }
+
+    /* iOS Progress Bar */
+    .progress-container {
+      margin-bottom: 1.35rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 0.55rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      width: 0%;
+      border-radius: 999px;
+      box-shadow: 0 0 10px var(--accent-primary);
+      transition: width 0.1s linear;
+    }
+
+    .progress-time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* iOS Controls */
+    .controls {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .control-btn {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      border-radius: 50%;
+    }
+
+    .control-btn:active {
+      transform: scale(0.86);
+    }
+
+    .control-btn.play-pause {
+      width: 66px;
+      height: 66px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: var(--btn-text);
+      box-shadow: 0 0 28px var(--glow-1);
+    }
+
+    /* Playlist */
+    .playlist-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    .playlist-drawer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1rem;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .playlist-drawer::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .playlist-drawer::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+
+    .playlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.68rem 0.85rem;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      margin-bottom: 0.35rem;
+    }
+
+    .playlist-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .playlist-item.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 3px solid var(--accent-primary);
+    }
+
+    .playlist-item-info h4 {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .playlist-item-info p {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .playlist-item-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      opacity: 0;
+    }
+
+    .playlist-item.active .playlist-item-status {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="petals-container" id="petals"></div>
+
+  <div class="player-container">
+    <div class="ios-grabber"></div>
+
+    <!-- Theme Sections -->
+    <div class="theme-tabs">
+      <button class="theme-tab active" onclick="setTheme('sakura', this)">🌸 Sakura</button>
+      <button class="theme-tab" onclick="setTheme('cyberpunk', this)">⚡ Cyber</button>
+      <button class="theme-tab" onclick="setTheme('liquid', this)">💧 Glass</button>
+    </div>
+
+    <!-- Header -->
+    <div class="card-header">
+      <span class="now-playing-tag">Now Playing</span>
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+ Add Songs</button>
+      <input type="file" id="fileInput" accept="audio/*" multiple style="display:none;">
+    </div>
+
+    <!-- Album Art -->
+    <div class="album-art-wrapper" id="artWrapper">
+      <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80" alt="Album Art" class="album-art" id="albumArt">
+    </div>
+
+    <!-- Song Info -->
+    <div class="song-info">
+      <div class="song-text">
+        <h2 class="song-title" id="songTitle">Midnight Sakura</h2>
+        <p class="song-artist" id="songArtist">Cyber Blossom</p>
+      </div>
+      <button class="like-btn" id="likeBtn" aria-label="Favorite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+    </div>
+
+    <audio id="audioElement"></audio>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar-bg" id="progressBarBg">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <div class="progress-time">
+        <span id="currentTime">00:00</span>
+        <span id="totalTime">00:00</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="control-btn" id="prevBtn" title="Previous">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button class="control-btn play-pause" id="playPauseBtn" title="Play/Pause">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" id="pauseIcon" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button class="control-btn" id="nextBtn" title="Next">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+    </div>
+
+    <!-- Playlist -->
+    <div class="playlist-drawer">
+      <div class="playlist-title">Up Next</div>
+      <div id="playlist"></div>
+    </div>
+  </div>
+
+  <script>
+    const playlist = [
+      {
+        title: "Midnight Sakura",
+        artist: "Cyber Blossom",
+        cover: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80",
+        audio: "https://actions.google.com/sounds/v1/ambiences/outdoor_ambience.ogg"
+      },
+      {
+        title: "Neon Petals",
+        artist: "Tokyo Synth",
+        cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+        audio: "https://actions.google.com/sounds/v1/ambiences/rain_heavy.ogg"
+      },
+      {
+        title: "Ghost in the Blossom",
+        artist: "Aether Koi",
+        cover: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80",
+        audio: "https://actions.google.com/sounds/v1/ambiences/stream.ogg"
+      }
+    ];
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+
+    const audio = document.getElementById('audioElement');
+    const songTitle = document.getElementById('songTitle');
+    const songArtist = document.getElementById('songArtist');
+    const albumArt = document.getElementById('albumArt');
+    const artWrapper = document.getElementById('artWrapper');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const likeBtn = document.getElementById('likeBtn');
+    const progressBarBg = document.getElementById('progressBarBg');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const currentTimeDisplay = document.getElementById('currentTime');
+    const totalTimeDisplay = document.getElementById('totalTime');
+    const playlistEl = document.getElementById('playlist');
+    const petalsContainer = document.getElementById('petals');
+    const fileInput = document.getElementById('fileInput');
+
+    function setTheme(theme, btn) {
+      document.body.className = theme === 'sakura' ? '' : `theme-${theme}`;
+      document.querySelectorAll('.theme-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      petalsContainer.style.display = theme === 'sakura' ? 'block' : 'none';
+    }
+
+    function createPetals() {
+      for (let i = 0; i < 20; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+        petal.style.animationDelay = Math.random() * 5 + 's';
+        petal.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
+        petalsContainer.appendChild(petal);
+      }
+    }
+
+    function loadTrack(index) {
+      const track = playlist[index];
+      songTitle.textContent = track.title;
+      songArtist.textContent = track.artist;
+      albumArt.src = track.cover;
+      audio.src = track.audio;
+      currentTimeDisplay.textContent = "00:00";
+      totalTimeDisplay.textContent = "00:00";
+      progressBarFill.style.width = "0%";
+      likeBtn.classList.remove('liked');
+
+      document.querySelectorAll('.playlist-item').forEach((el, idx) => {
+        el.classList.toggle('active', idx === index);
+      });
+    }
+
+    function playAudio() {
+      audio.play().catch(() => {});
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+      artWrapper.classList.add('playing');
+      isPlaying = true;
+    }
+
+    function pauseAudio() {
+      audio.pause();
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+      artWrapper.classList.remove('playing');
+      isPlaying = false;
+    }
+
+    function togglePlay() {
+      isPlaying ? pauseAudio() : playAudio();
+    }
+
+    function nextTrack() {
+      currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+      loadTrack(currentTrackIndex);
+      if (isPlaying) playAudio();
+    }
+
+    function prevTrack() {
+      currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+      loadTrack(currentTrackIndex);
+      if (isPlaying) playAudio();
+    }
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return "00:00";
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = '';
+      playlist.forEach((track, index) => {
+        const item = document.createElement('div');
+        item.className = `playlist-item ${index === currentTrackIndex ? 'active' : ''}`;
+        item.innerHTML = `
+          <div class="playlist-item-info">
+            <h4>${track.title}</h4>
+            <p>${track.artist}</p>
+          </div>
+          <div class="playlist-item-status">Playing</div>
+        `;
+        item.addEventListener('click', () => {
+          currentTrackIndex = index;
+          loadTrack(index);
+          playAudio();
+        });
+        playlistEl.appendChild(item);
+      });
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      const startIndex = playlist.length;
+      files.forEach((file) => {
+        const url = URL.createObjectURL(file);
+        playlist.push({
+          title: file.name.replace(/\.[^/.]+$/, ""),
+          artist: "Local Audio",
+          cover: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80",
+          audio: url
+        });
+      });
+      currentTrackIndex = startIndex;
+      renderPlaylist();
+      loadTrack(currentTrackIndex);
+      playAudio();
+    });
+
+    playPauseBtn.addEventListener('click', togglePlay);
+    nextBtn.addEventListener('click', nextTrack);
+    prevBtn.addEventListener('click', prevTrack);
+    likeBtn.addEventListener('click', () => likeBtn.classList.toggle('liked'));
+    audio.addEventListener('ended', nextTrack);
+    audio.addEventListener('loadedmetadata', () => {
+      totalTimeDisplay.textContent = formatTime(audio.duration);
+    });
+    audio.addEventListener('timeupdate', () => {
+      const percent = (audio.currentTime / (audio.duration || 1)) * 100;
+      progressBarFill.style.width = `${percent}%`;
+      currentTimeDisplay.textContent = formatTime(audio.currentTime);
+    });
+    progressBarBg.addEventListener('click', (e) => {
+      if (audio.duration) {
+        audio.currentTime = (e.offsetX / progressBarBg.clientWidth) * audio.duration;
+      }
+    });
+
+    createPetals();
+    renderPlaylist();
+    loadTrack(currentTrackIndex);
+  </script>
+</body>
+</html>
